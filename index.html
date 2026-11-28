@@ -306,7 +306,7 @@ const g=(357.529+.98560028*D)%360,q=(280.459+.98564736*D)%360,Ls=(q+1.915*sn(g)+
 const ra=((Math.atan2(cs(e)*sn(Ls),cs(Ls))/R)/15+24)%24,dec=Math.asin(sn(e)*sn(Ls))/R;let eq=q/15-ra;eq-=24*Math.round(eq/24);
 const nn=12+tz-lng/15-eq,f=a=>ac((-sn(a)-sn(dec)*sn(lat))/(cs(dec)*cs(lat)))/15,aa=-Math.atan(1/((pref.asr==='hanafi'?2:1)+Math.tan(Math.abs(lat-dec)*R)))/R,off=Number(pref.adjust)||0;
 return [['ফজর',nn-f(preset.fajr)+off],['সূর্যোদয়',nn-f(.833)+off],['যোহর',nn+1/60+off],['আসর',nn+f(aa)+off],['মাগরিব',nn+f(.833)+off],['ইশা',nn+f(preset.isha)+off]]}
-const fm=h=>{h=(h+24)%24;let a=Math.floor(h),m=Math.round((h-a)*60);if(m==60){a++;m=0}const s=a>=12?'PM':'AM';return bn(((a+11)%12)+1)+':'+bn(String(m).padStart(2,'0'))+' '+s}
+const fm=h=>{h=(h+24)%24;let a=Math.floor(h),m=Math.round((h-a)*60);if(m==60){a++;m=0}if(st.clock==='24')return bn(String(a).padStart(2,'0'))+':'+bn(String(m).padStart(2,'0'));const s=a>=12?'PM':'AM';return bn(((a+11)%12)+1)+':'+bn(String(m).padStart(2,'0'))+' '+s}
 function nxt(){const n=new Date(),h=n.getHours()+n.getMinutes()/60+n.getSeconds()/3600,l=pt(n).filter(x=>x[0]!='সূর্যোদয়');let x=l.find(x=>x[1]>h),t;if(x)t=x[1]-h;else{x=l[0];t=x[1]+24-h}const s=Math.floor(t*3600);return {n:x[0],t:x[1],c:[Math.floor(s/3600),Math.floor(s%3600/60),s%60].map(v=>bn(String(v).padStart(2,'0'))).join(':')}}
 function qib(){const lat=st.lat||23.81,lng=st.lng||90.41,d=39.8262-lng;return (Math.atan2(sn(d),cs(lat)*Math.tan(21.4225*R)-sn(lat)*cs(d))/R+360)%360}
 function upN(){const e=$('#nxc');if(!e)return;const x=nxt();$('#nxn').textContent=x.n;$('#nxt').textContent=fm(x.t);e.textContent=x.c}

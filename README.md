@@ -40,3 +40,8 @@
 - Calculation presets and Hanafi/standard Asr settings are selectable; manual minute adjustment is available.
 - `logo.svg` is the editable vector master. PNG launcher icons are exported from this SVG for Android/PWA compatibility.
 - Prayer times are estimates; verify with the local mosque timetable.
+
+
+## Settings update (v3.0.1)
+
+The Settings screen includes a 10-language selector (Bangla, English, Urdu, Hindi, Arabic, Persian, Turkish, Indonesian, Malay, French), light/dark/system theme selection, accent color, font and text-size controls, local notification preferences, region/date preferences, animation preference, privacy/help links, and app information. Settings are stored locally on the device. The language selector and navigation labels are translated; not all Quranic or educational content is translated into every language. Notification preferences are stored locally and do not by themselves enable server push notifications.
