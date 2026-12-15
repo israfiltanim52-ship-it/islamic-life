@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Islamic Life — প্রিভিউ v2</title>
+<style>
+:root{
+  --g1:#0B3D2A; --g2:#14603F; --gold:#D9A93A; --gold-hi:#F1D27A; --gold-lo:#9C7420;
+  --bg:#F7F3E8; --surface:#FFFFFF; --text:#1A2620; --muted:#66756D; --line:#E6DCC2;
+  --pill:#F3EAD0; --ok:#1E7A4C; --shadow:0 10px 30px rgba(11,61,42,.12);
+  color-scheme:light;
+}
+[data-theme="dark"]{
+  --g1:#06140E; --g2:#0E2A1E; --gold:#E9BE55; --gold-hi:#FFE7A3; --gold-lo:#B98A2E;
+  --bg:#0A130F; --surface:#13221A; --text:#F3EEDF; --muted:#A9B9AE; --line:#24382D;
+  --pill:#1C2E24; --ok:#7FD6A2; --shadow:0 12px 34px rgba(0,0,0,.5);
+  color-scheme:dark;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --g1:#06140E; --g2:#0E2A1E; --gold:#E9BE55; --gold-hi:#FFE7A3; --gold-lo:#B98A2E;
+    --bg:#0A130F; --surface:#13221A; --text:#F3EEDF; --muted:#A9B9AE; --line:#24382D;
+    --pill:#1C2E24; --ok:#7FD6A2; --shadow:0 12px 34px rgba(0,0,0,.5); color-scheme:dark;
+  }
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Hind Siliguri','Noto Sans Bengali',system-ui,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;padding:14px 14px 104px;display:flex;justify-content:center;transition:background .3s,color .3s}
+.app{width:100%;max-width:430px}
+/* top bar */
+.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.brand{display:flex;align-items:center;gap:10px}
+.mark{width:42px;height:42px;border-radius:14px;background:conic-gradient(from 45deg,var(--gold-lo),var(--gold-hi),var(--gold-lo),var(--gold-hi),var(--gold-lo));display:grid;place-items:center;box-shadow:0 6px 16px rgba(217,169,58,.35)}
+.mark span{width:34px;height:34px;border-radius:11px;background:linear-gradient(145deg,var(--g1),var(--g2));display:grid;place-items:center;color:var(--gold-hi);font-weight:800;font-size:17px}
+.brand h1{font-size:18px;font-weight:800;letter-spacing:.2px}
+.brand small{display:block;font-size:11.5px;color:var(--muted)}
+.round{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--surface);display:grid;place-items:center;cursor:pointer;color:var(--gold);box-shadow:var(--shadow);transition:transform .15s}
+.round:active{transform:scale(.92)}
+/* hero */
+.hero{position:relative;border-radius:26px;padding:20px 18px 16px;color:#F7EFD6;overflow:hidden;background:radial-gradient(120% 90% at 100% 0%,#1F7A52 0%,transparent 60%),linear-gradient(160deg,var(--g1),var(--g2));box-shadow:var(--shadow);border:1.5px solid var(--gold);}
+.hero::before{content:"";position:absolute;inset:0;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'><path d='M40 4 L52 28 L76 40 L52 52 L40 76 L28 52 L4 40 L28 28 Z' fill='none' stroke='%23D9A93A' stroke-opacity='.13' stroke-width='1'/></svg>");background-size:80px 80px;pointer-events:none}
+.hero>*{position:relative}
+.bism{text-align:center;font-size:22px;color:var(--gold-hi);line-height:1.6;font-family:'Amiri','Noto Naskh Arabic',serif}
+.bism-bn{text-align:center;font-size:12.5px;opacity:.85;margin-top:2px}
+.orn{display:flex;align-items:center;gap:8px;margin:10px 0 12px;color:var(--gold)}
+.orn::before,.orn::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.orn i{width:8px;height:8px;transform:rotate(45deg);border:1.5px solid var(--gold);display:block}
+/* next prayer */
+.next{display:flex;align-items:center;justify-content:space-between;background:rgba(0,0,0,.18);border:1px solid rgba(217,169,58,.45);border-radius:18px;padding:12px 14px;margin-bottom:12px}
+.next .lbl{font-size:11.5px;color:var(--gold-hi);opacity:.9}
+.next .nm{font-size:20px;font-weight:800;margin-top:2px}
+.next .cd{text-align:right}
+.next .cd b{font-size:20px;font-weight:800;color:var(--gold-hi);font-variant-numeric:tabular-nums;letter-spacing:.5px}
+.next .cd small{display:block;font-size:11px;opacity:.8}
+/* prayer times */
+.times{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.pt{border-radius:16px;padding:9px 2px 8px;text-align:center;background:rgba(255,255,255,.06);border:1px solid rgba(217,169,58,.18);position:relative;transition:transform .2s}
+.pt .n{font-size:12px;font-weight:700;color:#F7EFD6}
+.pt .t{font-size:12.5px;margin-top:3px;font-variant-numeric:tabular-nums;color:#F7EFD6;opacity:.9}
+.pt .st{font-size:9.5px;margin-top:4px;opacity:.75;min-height:12px}
+.pt.passed{opacity:.5;filter:grayscale(.6)}
+.pt.passed .st{color:#D9D2BD}
+.pt.now{background:linear-gradient(160deg,var(--gold-hi),var(--gold));border-color:var(--gold-hi);box-shadow:0 8px 18px rgba(217,169,58,.45);transform:translateY(-3px)}
+.pt.now .n,.pt.now .t,.pt.now .st{color:#2B1D00;opacity:1;font-weight:700}
+.pt.next{border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold)}
+.legend{display:flex;gap:12px;justify-content:center;margin-top:10px;font-size:11px;opacity:.85;flex-wrap:wrap}
+.legend span{display:flex;align-items:center;gap:5px}
+.legend i{width:8px;height:8px;border-radius:50%;display:block}
+/* sections */
+h2{font-size:15px;font-weight:800;margin:20px 2px 10px;display:flex;align-items:center;gap:8px}
+h2::before{content:"";width:5px;height:18px;border-radius:4px;background:linear-gradient(var(--gold-hi),var(--gold))}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.tile{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:14px 8px 12px;text-align:center;box-shadow:var(--shadow);cursor:pointer;transition:transform .2s,border-color .2s}
+.tile:hover{transform:translateY(-2px);border-color:var(--gold)}
+.tile:active{transform:scale(.96)}
+.ico{width:46px;height:46px;margin:0 auto 8px;border-radius:50%;background:radial-gradient(circle at 30% 25%,var(--gold-hi),var(--gold) 60%,var(--gold-lo));display:grid;place-items:center;box-shadow:0 6px 14px rgba(217,169,58,.3)}
+.ico svg{width:22px;height:22px;stroke:#2B1D00;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.tile b{display:block;font-size:12.5px;font-weight:700}
+.tile small{display:block;font-size:10.5px;color:var(--muted);margin-top:2px}
+.feat{display:flex;gap:12px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:14px;box-shadow:var(--shadow);margin-bottom:10px;cursor:pointer;transition:border-color .2s}
+.feat:hover{border-color:var(--gold)}
+.feat .ico{margin:0;width:44px;height:44px;flex:none}
+.feat b{font-size:14px}
+.feat small{display:block;font-size:12px;color:var(--muted);margin-top:2px}
+.feat .go{margin-left:auto;color:var(--gold);font-size:18px}
+/* buttons */
+.btn{width:100%;padding:14px;border-radius:16px;font-weight:800;font-size:15px;border:0;cursor:pointer;font-family:inherit;transition:transform .15s,box-shadow .25s}
+.btn:active{transform:scale(.98)}
+.btn-gold{background:linear-gradient(135deg,var(--gold-hi),var(--gold) 55%,var(--gold-lo));color:#2B1D00;box-shadow:0 10px 22px rgba(217,169,58,.35)}
+.btn-green{background:linear-gradient(135deg,var(--g1),var(--g2));color:var(--gold-hi);border:1px solid var(--gold);box-shadow:0 10px 22px rgba(11,61,42,.3)}
+/* bottom nav with video-style feed icon */
+nav{position:fixed;left:50%;transform:translateX(-50%);bottom:12px;width:calc(100% - 24px);max-width:430px;background:var(--surface);border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow);display:grid;grid-template-columns:repeat(5,1fr);padding:8px 6px;z-index:10}
+nav a{display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px 0;color:var(--muted);font-size:11px;text-decoration:none;border-radius:16px;transition:color .2s,background .2s}
+nav a svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+nav a.on{color:var(--gold-lo);font-weight:700}
+nav a.on .pill{background:linear-gradient(135deg,var(--gold-hi),var(--gold));box-shadow:0 6px 14px rgba(217,169,58,.4)}
+.pill{width:46px;height:30px;border-radius:12px;display:grid;place-items:center;transition:background .2s}
+.pill svg{stroke:currentColor}
+nav a.on .pill svg{stroke:#2B1D00}
+/* feed icon: play button style */
+.feed-ico{width:38px;height:26px;border-radius:9px;background:var(--pill);display:grid;place-items:center;transition:background .2s}
+.feed-ico svg{width:16px;height:16px;fill:currentColor;stroke:none}
+nav a.on .feed-ico{background:linear-gradient(135deg,var(--gold-hi),var(--gold))}
+nav a.on .feed-ico svg{fill:#2B1D00}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="top">
+    <div class="brand">
+      <div class="mark"><span>ই</span></div>
+      <div><h1>Islamic Life</h1><small>ইসলামি জ্ঞান ও সুন্দর জীবন</small></div>
+    </div>
+    <button class="round" id="themeBtn" aria-label="থিম বদলান">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    </button>
+  </div>
+
+  <section class="hero">
+    <div class="bism">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</div>
+    <div class="bism-bn">পরম করুণাময় ও অসীম দয়ালু আল্লাহর নামে</div>
+    <div class="orn"><i></i></div>
+
+    <div class="next">
+      <div><div class="lbl">পরবর্তী নামাজ</div><div class="nm" id="nextName">—</div></div>
+      <div class="cd"><b id="countdown">--:--:--</b><small id="countdownSub">বাকি আছে</small></div>
+    </div>
+
+    <div class="times" id="times"></div>
+    <div class="legend">
+      <span><i style="background:var(--gold-hi)"></i>এখন চলছে</span>
+      <span><i style="background:var(--gold)"></i>পরবর্তী</span>
+      <span><i style="background:#8E9A92"></i>শেষ হয়েছে</span>
+    </div>
+  </section>
+
+  <h2>দ্রুত প্রবেশ</h2>
+  <div class="grid" id="quick"></div>
+
+  <h2>আরও ফিচার</h2>
+  <div id="feat"></div>
+
+  <div style="margin-top:14px"><button class="btn btn-gold" onclick="toast('অ্যাপে চালু হবে')">আজকের দোয়া শুনুন</button></div>
+  <div style="margin-top:10px"><button class="btn btn-green" onclick="toast('অ্যাপে চালু হবে')">কুরআন পড়া শুরু করুন</button></div>
+</div>
+
+<nav aria-label="প্রধান মেনু">
+  <a href="#" class="on" data-k="home"><span class="pill"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></span>হোম</a>
+  <a href="#" data-k="quran"><span class="pill"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2z"/></svg></span>কুরআন</a>
+  <a href="#" data-k="feed"><span class="pill"><span class="feed-ico"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span></span>ফিড</a>
+  <a href="#" data-k="bm"><span class="pill"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-6-4-6 4z"/></svg></span>বুকমার্ক</a>
+  <a href="#" data-k="set"><span class="pill"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></span>সেটিংস</a>
+</nav>
+
+<script>
+/* ---- theme ---- */
+const root=document.documentElement;
+const saved=localStorage.getItem('il-theme'); if(saved) root.setAttribute('data-theme',saved);
+document.getElementById('themeBtn').onclick=()=>{const t=root.getAttribute('data-theme')==='dark'?'light':'dark';root.setAttribute('data-theme',t);localStorage.setItem('il-theme',t)};
+
+/* ---- helpers ---- */
+const bn=s=>String(s).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]);
+const pad=n=>String(n).padStart(2,'0');
+function toast(m){const t=document.createElement('div');t.textContent=m;t.style.cssText='position:fixed;left:50%;bottom:100px;transform:translateX(-50%);background:#14603F;color:#F1D27A;padding:10px 16px;border-radius:12px;font-size:13px;z-index:99;box-shadow:0 8px 20px rgba(0,0,0,.3)';document.body.appendChild(t);setTimeout(()=>t.remove(),1600)}
+
+/* ---- prayer times (sample for Dhaka; real app computes from location) ---- */
+const PR=[
+  {k:'fajr',n:'ফজর',t:'05:05'},
+  {k:'dhuhr',n:'জোহর',t:'12:10'},
+  {k:'asr',n:'আসর',t:'15:35'},
+  {k:'maghrib',n:'মাগরিব',t:'18:05'},
+  {k:'isha',n:'এশা',t:'19:25'}
+].map(p=>{const [h,m]=p.t.split(':').map(Number);return {...p,min:h*60+m}});
+
+function fmt12(min){let h=Math.floor(min/60),m=min%60;const ap=h>=12?'PM':'AM';h=h%12||12;return bn(h)+':'+bn(pad(m))+' '+(ap==='AM'?'সকাল':'বিকাল')}
+
+function state(){
+  const d=new Date();const now=d.getHours()*60+d.getMinutes();const sec=d.getSeconds();
+  let cur=-1; // index of current
+  for(let i=0;i<PR.length;i++) if(PR[i].min<=now) cur=i;
+  let nxt=PR.findIndex(p=>p.min>now);
+  const nextIsTomorrow=nxt===-1;
+  if(nextIsTomorrow) nxt=0;
+  return {now,sec,cur,nxt,nextIsTomorrow};
+}
+
+function render(){
+  const s=state();
+  const curIdx = s.cur===-1 ? PR.length-1 : s.cur; // before fajr, isha of previous day is current
+  const el=document.getElementById('times');
+  el.innerHTML=PR.map((p,i)=>{
+    let cls='pt',st='';
+    if(i===curIdx) {cls+=' now'; st='এখন চলছে';}
+    else if(i===s.nxt) {cls+=' next'; st='পরবর্তী';}
+    else {
+      cls+=' passed';
+      const diff=(s.now-p.min+1440)%1440;
+      st=bn(Math.floor(diff/60))+' ঘণ্টা আগে শেষ';
+      if(Math.floor(diff/60)===0) st=bn(diff)+' মিনিট আগে শেষ';
+    }
+    return `<div class="${cls}"><div class="n">${p.n}</div><div class="t">${bn(p.t)}</div><div class="st">${st}</div></div>`;
+  }).join('');
+  const nx=PR[s.nxt];
+  document.getElementById('nextName').textContent=nx.n+' · '+fmt12(nx.min);
+  let diff=(nx.min-(s.now))*60-s.sec; if(s.nextIsTomorrow) diff+=1440*60;
+  if(diff<0) diff=0;
+  const h=Math.floor(diff/3600),m=Math.floor(diff%3600/60),ss=diff%60;
+  document.getElementById('countdown').textContent=bn(pad(h)+':'+pad(m)+':'+pad(ss));
+  document.getElementById('countdownSub').textContent = h>0 ? bn(h)+' ঘণ্টা '+bn(m)+' মিনিট বাকি' : bn(m)+' মিনিট বাকি';
+}
+render(); setInterval(render,1000);
+
+/* ---- features ---- */
+const ICONS={
+  quran:'<path d="M4 19V5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2z"/>',
+  pray:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  bm:'<path d="M6 3h12v18l-6-4-6 4z"/>',
+  qibla:'<circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18"/>',
+  tasbih:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="1.5"/><path d="M12 4v2M12 18v2M4 12h2M18 12h2"/>',
+  dua:'<path d="M12 21c-4 0-7-3-7-7 0-5 7-11 7-11s7 6 7 11c0 4-3 7-7 7z"/>',
+  hadith:'<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M8 8h6M8 12h6"/>',
+  guide:'<path d="M12 3l9 4-9 4-9-4z"/><path d="M7 11v5c2 2 8 2 10 0v-5"/>',
+  cal:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+  zakat:'<circle cx="12" cy="12" r="9"/><path d="M9 9h6M9 13h6M12 9v8"/>',
+  names:'<path d="M12 3c3 3 5 6 5 9a5 5 0 0 1-10 0c0-3 2-6 5-9z"/>',
+  mosque:'<path d="M3 21h18M5 21V11a7 7 0 0 1 14 0v10M12 4v-1"/>',
+};
+const QUICK=[['quran','কুরআন','সূরা ও আয়াত'],['pray','নামাজের সময়','জেলাভিত্তিক'],['bm','বুকমার্ক','সেভ করা'],['qibla','কিবলা','দিক নির্ণয়'],['tasbih','তাসবিহ','গণনা'],['dua','দোয়া','দৈনিক'],];
+document.getElementById('quick').innerHTML=QUICK.map(([k,n,s])=>`<div class="tile" onclick="toast('${n} খুলছে')"><div class="ico"><svg viewBox="0 0 24 24">${ICONS[k]}</svg></div><b>${n}</b><small>${s}</small></div>`).join('');
+const FEAT=[['hadith','হাদিস','সহিহ হাদিসের সংগ্রহ'],['guide','নামাজ শিক্ষা','ধাপে ধাপে নির্দেশনা'],['cal','হিজরি ক্যালেন্ডার','ইসলামিক তারিখ ও দিবস'],['zakat','যাকাত ক্যালকুলেটর','নিসাব ও হিসাব'],['names','আল্লাহর ৯৯ নাম','অর্থসহ'],['mosque','মসজিদ খোঁজা','কাছের মসজিদ']];
+document.getElementById('feat').innerHTML=FEAT.map(([k,n,s])=>`<div class="feat" onclick="toast('${n} খুলছে')"><div class="ico"><svg viewBox="0 0 24 24">${ICONS[k]}</svg></div><div><b>${n}</b><small>${s}</small></div><span class="go">›</span></div>`).join('');
+
+/* ---- nav ---- */
+document.querySelectorAll('nav a').forEach(a=>a.onclick=e=>{e.preventDefault();document.querySelectorAll('nav a').forEach(x=>x.classList.remove('on'));a.classList.add('on')});
+</script>
+</body>
+</html>
