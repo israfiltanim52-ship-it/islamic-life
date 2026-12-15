@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="bn"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, minimum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Islamic Life</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -468,6 +468,45 @@ body.dark{--rg1:#06140E;--rg2:#0E2A1E;--gd:#E9BE55;--gdh:#FFE7A3;--gdl:#B98A2E;-
 .soon2 h3{font-size:18px;margin-bottom:8px}
 .soon2 p{font-size:13px;color:var(--m);line-height:1.7}
 nav a.on svg{stroke:var(--gdl)}
+
+html,body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;overscroll-behavior:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+p,li,.ayah,.ar,input,textarea{-webkit-user-select:text;user-select:text}
+img{-webkit-user-drag:none}
+/* quiz */
+.qz{padding-bottom:10px}
+.qhead{display:flex;align-items:center;gap:10px;margin:4px 0 12px}
+.qhead b{display:block;font-size:16px}
+.qhead small{font-size:12px;color:var(--m)}
+.qback{width:38px;height:38px;border-radius:12px;border:1px solid var(--b);background:var(--c);color:var(--t);font-size:20px;cursor:pointer}
+.qscore{margin-left:auto;background:var(--pill);color:#2B1D00;padding:6px 12px;border-radius:999px;font-size:12px;font-weight:800}
+.qbar{height:8px;border-radius:999px;background:var(--b);overflow:hidden;margin-bottom:14px}
+.qbar i{display:block;height:100%;background:linear-gradient(90deg,var(--gdl),var(--gdh));border-radius:999px;transition:width .4s}
+.qcard{background:var(--c);border:1px solid var(--b);border-radius:22px;padding:18px 16px;box-shadow:0 10px 26px rgba(11,61,42,.10)}
+.qq{font-size:17px;font-weight:700;line-height:1.7;margin-bottom:14px}
+.qopts{display:grid;gap:9px}
+.qo{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:12px 12px;border-radius:16px;border:1.5px solid var(--b);background:var(--bg);color:var(--t);font:inherit;font-size:14.5px;cursor:pointer;transition:transform .15s,border-color .2s,background .2s}
+.qo:active{transform:scale(.98)}
+.qo span{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--pill);color:#2B1D00;font-size:12px;font-weight:800;flex:none}
+.qo.ok{border-color:#2E8B57;background:rgba(46,139,87,.14)}
+.qo.ok span{background:#2E8B57;color:#fff}
+.qo.bad{border-color:#C0392B;background:rgba(192,57,43,.12)}
+.qo.bad span{background:#C0392B;color:#fff}
+.qfb{margin:12px 0 10px;padding:10px 12px;border-radius:14px;font-size:13.5px;font-weight:700}
+.qfb.good{background:rgba(46,139,87,.14);color:#2E8B57}
+.qfb.nope{background:rgba(192,57,43,.12);color:#C0392B}
+.qlist{display:grid;gap:10px}
+.qlv{display:flex;gap:12px;align-items:center;background:var(--c);border:1px solid var(--b);border-radius:20px;padding:14px;box-shadow:0 8px 20px rgba(11,61,42,.08);cursor:pointer;transition:transform .2s,border-color .2s}
+.qlv:hover{border-color:var(--gd);transform:translateY(-2px)}
+.qlv.lock{opacity:.55;cursor:not-allowed}
+.qlv .ico2{margin:0;width:46px;height:46px;flex:none}
+.qlv b{font-size:15px;display:block}
+.qlv small{font-size:12px;color:var(--m);display:block;margin-top:2px}
+.qlv .sc{margin-left:auto;text-align:right;font-size:12px;color:var(--m)}
+.qlv .sc b{font-size:15px;color:var(--gdl)}
+.qres{text-align:center;padding:26px 16px}
+.qres .stars{font-size:34px;letter-spacing:6px;color:var(--gd)}
+.qres .pc{font-size:44px;font-weight:800;color:var(--t);margin:6px 0}
+.qres p{color:var(--m);font-size:14px;line-height:1.7}
 </style>
  <div class="prayer-hero"><div style="font-weight:800;font-size:1.25rem">নামাজের সময়সূচি</div><div class="place">📍 ${safeTxt(place)}</div>${nextBox}</div>
  <div class="prayer-datebar"><button class="chip o" onclick="prayerDateShift(-1)" aria-label="আগের দিন">‹</button><div><div class="prayer-date">${safeTxt(dateLabel)}</div><button class="chip o" onclick="prayerToday()" style="padding:5px 10px;font-size:.78rem">আজকের সময়</button></div><button class="chip o" onclick="prayerDateShift(1)" aria-label="পরের দিন">›</button></div>
@@ -663,6 +702,118 @@ V.home=()=>{const rows=prRows();const place=[locMeta.village,locMeta.union,locMe
  ${FEAT.map(([r,n,sb,k])=>`<div class="feat2" onclick="location.hash='#${r}'">${ico(k)}<div><b>${n}</b><small>${sb}</small></div><span class="go2">›</span></div>`).join('')}`};
 
 V.feed=()=>`<section class="soon2"><div class="big">▶</div><h3>ফিড</h3><p>ব্যবহারকারীরা লেখা পোস্ট করবেন, আর লাইক, কমেন্ট, শেয়ার ও ভিউ দেখতে পাবেন।<br>এটি চালু হবে ক্লাউড ডাটাবেস সংযুক্ত হওয়ার পর।</p></section>`;
+
+
+/* ===== quiz v2 (4 levels) ===== */
+const QZ_DATA={
+ easy:{name:"সহজ",desc:"ইসলামের মৌলিক বিষয়",q:[
+  ["ইসলামের ভিত্তি কয়টি?",["৩টি","৪টি","৫টি","৬টি"],2],
+  ["রোজা কোন মাসে ফরজ?",["শাবান","রমজান","শাওয়াল","মুহাররম"],1],
+  ["কুরআন কোন ভাষায় অবতীর্ণ হয়?",["ফারসি","আরবি","উর্দু","বাংলা"],1],
+  ["কুরআনে মোট কতটি সূরা আছে?",["১০০টি","১১৪টি","১২০টি","৯৯টি"],1],
+  ["কুরআনের প্রথম সূরা কোনটি?",["আল-বাকারা","আল-ফাতিহা","আন-নাস","আল-ইখলাস"],1],
+  ["ঈদুল ফিতর কোন মাসের শেষে আসে?",["শাবান","রমজান","জিলহজ","মুহাররম"],1],
+  ["ঈদুল আযহা কোন মাসে পালিত হয়?",["রবিউল আউয়াল","জিলহজ","শাওয়াল","মুহাররম"],1],
+  ["একজন মুসলমান দিনে কতবার নামাজ পড়েন?",["৩ বার","৪ বার","৫ বার","৬ বার"],2],
+  ["ইসলামের প্রথম রুকন কোনটি?",["নামাজ","কালিমা শাহাদাত","রোজা","যাকাত"],1],
+  ["মুসলমানদের কিবলা কোথায়?",["মদিনা","কাবা শরীফ","জেরুজালেম","বাগদাদ"],1],
+  ["কাবা শরীফ কোন শহরে অবস্থিত?",["মদিনা","মক্কা","জেদ্দা","তায়েফ"],1],
+  ["নবী মুহাম্মদ (সা.) কোন শহরে জন্মগ্রহণ করেন?",["মদিনা","মক্কা","তায়েফ","কুফা"],1],
+  ["নবী (সা.)-এর হিজরত কোন শহরে?",["মক্কা","মদিনা","তায়েফ","দামেস্ক"],1],
+  ["মসজিদে নববী কোন শহরে অবস্থিত?",["মক্কা","মদিনা","কায়রো","দামেস্ক"],1],
+  ["জুমার নামাজ কোন দিনে পড়া হয়?",["শনিবার","শুক্রবার","রবিবার","সোমবার"],1]
+ ]},
+ medium:{name:"মধ্যম",desc:"সিরাত, হাদিস ও যাকাত",q:[
+  ["যাকাতের হার কত শতাংশ?",["১%","২.৫%","৫%","১০%"],1],
+  ["ওযুর ফরজ কয়টি?",["৩টি","৪টি","৫টি","৬টি"],1],
+  ["কুরআনের কোন সূরাকে 'কুরআনের হৃদয়' বলা হয়?",["ইয়াসিন","ফাতিহা","ইখলাস","মুলক"],0],
+  ["কুরআনের সবচেয়ে বড় সূরা কোনটি?",["আল-বাকারা","আল-ইমরান","আন-নিসা","আল-মায়িদা"],0],
+  ["সহিহ বুখারি কার সংকলন?",["ইমাম মুসলিম","ইমাম বুখারি","ইমাম তিরমিযি","ইমাম আবু দাউদ"],1],
+  ["সহিহ মুসলিমের সংকলক কে?",["ইমাম মুসলিম","ইমাম বুখারি","ইমাম নাসায়ি","ইমাম মালিক"],0],
+  ["ইসলামের প্রথম খলিফা কে ছিলেন?",["উমর (রা.)","আবু বকর (রা.)","উসমান (রা.)","আলী (রা.)"],1],
+  ["ইসলামের দ্বিতীয় খলিফা কে ছিলেন?",["আবু বকর (রা.)","উমর (রা.)","উসমান (রা.)","আলী (রা.)"],1],
+  ["মক্কা বিজয় কোন হিজরিতে হয়?",["২ হিজরি","৮ হিজরি","১০ হিজরি","৫ হিজরি"],1],
+  ["বদরের যুদ্ধ কোন হিজরিতে হয়?",["১ হিজরি","২ হিজরি","৩ হিজরি","৪ হিজরি"],1],
+  ["কুরআনের মানক পাঠ (রসম) কার আমলে প্রস্তুত হয়?",["আবু বকর (রা.)","উমর (রা.)","উসমান (রা.)","আলী (রা.)"],2],
+  ["ইসলামের প্রথম মুয়াজ্জিন কে?",["বিলাল (রা.)","আনাস (রা.)","যায়েদ (রা.)","সালমান (রা.)"],0],
+  ["'তাকওয়া' শব্দের অর্থ কী?",["আল্লাহভীতি","অহংকার","সম্পদ","বিনয়"],0],
+  ["'যাকাত' শব্দের আভিধানিক অর্থ কী?",["নামাজ","পবিত্রতা ও বৃদ্ধি","রোজা","দান"],1],
+  ["কুরআন কতটি পারায় বিভক্ত?",["২০","৩০","৪০","৬০"],1]
+ ]},
+ hard:{name:"কঠিন",desc:"কুরআন, ইতিহাস ও ফিকহ",q:[
+  ["ইসলামের প্রথম ওহি নাজিল হয় কোন সূরায়?",["আল-ফাতিহা","আল-আলাক","আল-বাকারা","আল-কাওসার"],1],
+  ["ইসরা কোন মসজিদ থেকে কোন মসজিদে হয়েছিল?",["মসজিদে নববী থেকে কুবা","মসজিদুল হারাম থেকে মসজিদুল আকসা","মসজিদে নববী থেকে মসজিদুল আকসা","মসজিদে কুবা থেকে মসজিদুল হারাম"],1],
+  ["লাইলাতুল কদর রমজানের কোন দশকে?",["প্রথম দশকে","মধ্যম দশকে","শেষ দশকে","কোনোটিই নয়"],2],
+  ["আয়াতুল কুরসি কোন সূরায়?",["আল-বাকারা","আল-ইমরান","আন-নিসা","আল-মায়িদা"],0],
+  ["কুরআনের সবচেয়ে দীর্ঘ আয়াত কোন সূরায়?",["আল-বাকারা","আন-নিসা","আল-মায়িদা","আল-আনআম"],0],
+  ["হিজরি সন কোন ঘটনা থেকে গণনা শুরু হয়?",["মক্কা বিজয়","হিজরত","জন্ম","নবুওয়ত"],1],
+  ["কুরআন নাজিল হয় কোন মাসে?",["শাবান","রমজান","রবিউল আউয়াল","মুহাররম"],1],
+  ["প্রথম ওহি নিয়ে আসেন কোন ফেরেশতা?",["মিকাইল (আ.)","জিবরাঈল (আ.)","ইসরাফিল (আ.)","আজরাইল (আ.)"],1],
+  ["নবী (সা.)-এর ইন্তেকাল কোথায় হয়?",["মক্কা","মদিনা","তায়েফ","জেরুজালেম"],1],
+  ["হানাফি মাযহাবের প্রতিষ্ঠাতা কে?",["ইমাম আবু হানিফা","ইমাম শাফেয়ি","ইমাম মালিক","ইমাম আহমদ"],0],
+  ["মালিকি মাযহাবের ইমাম কে?",["ইমাম শাফেয়ি","ইমাম মালিক","ইমাম আহমদ","ইমাম আবু হানিফা"],1],
+  ["আবু বকর (রা.)-সহ নবী (সা.) হিজরতের সময় কোন গুহায় ছিলেন?",["হেরা","সাওর","উহুদ","বদর"],1],
+  ["কাদেসিয়ার যুদ্ধ কার আমলে হয়?",["আবু বকর (রা.)","উমর (রা.)","উসমান (রা.)","আলী (রা.)"],1],
+  ["ইসলামের প্রথম শহীদ কে ছিলেন?",["বিলাল (রা.)","সুমাইয়া (রা.)","হামজা (রা.)","আম্মার (রা.)"],1],
+  ["সূরা ফাতিহার আয়াত সংখ্যা কত?",["৫টি","৬টি","৭টি","৮টি"],2]
+ ]},
+ premium:{name:"প্রিমিয়াম",desc:"গ্রন্থ, মাযহাব ও উসুল",q:[
+  ["তাফসির ইবনে কাসির কার রচনা?",["ইমাম গাজ্জালি","ইবনে কাসির","ইবনে তাইমিয়া","ইমাম নববী"],1],
+  ["রিয়াদুস সালিহীন কোন বিষয়ের গ্রন্থ?",["তাফসির","হাদিস","ফিকহ","আকিদা"],1],
+  ["আল-মুওয়াত্তা গ্রন্থটি কার?",["ইমাম মালিক","ইমাম আহমদ","ইমাম শাফেয়ি","ইমাম আবু দাউদ"],0],
+  ["ইহইয়াউ উলূমিদ্দীন গ্রন্থটির রচয়িতা কে?",["ইমাম গাজ্জালি","ইমাম রাযি","ইবনে সিনা","আল-ফারাবি"],0],
+  ["জামিউল বায়ান তাফসির কার রচনা?",["ইমাম তাবারি","ইমাম রাযি","ইমাম কুরতুবি","যামাখশারি"],0],
+  ["সিহাহ সিত্তাহ বলতে কী বোঝায়?",["ছয়টি প্রধান হাদিস গ্রন্থ","ছয়টি তাফসির","ছয়টি ফিকহ","ছয়টি সিরাত"],0],
+  ["'আল-জামিউস সহিহ' নামে কোন গ্রন্থ পরিচিত?",["সহিহ মুসলিম","সহিহ বুখারি","জামে তিরমিযি","সুনানে নাসায়ি"],1],
+  ["ইজমা বলতে কী বোঝায়?",["উম্মতের ঐকমত্য","যুক্তিভিত্তিক সাদৃশ্য অনুমান","বিশেষ অনুমতি","প্রথা"],0],
+  ["কিয়াস কী?",["যুক্তিভিত্তিক সাদৃশ্য অনুমান","সর্বসম্মত মত","স্থানীয় প্রথা","বিশেষ অনুমতি"],0],
+  ["ফিকহে আকবর গ্রন্থটির রচয়িতা কে?",["ইমাম আবু হানিফা","ইমাম আশআরি","ইমাম তাহাবি","ইমাম মাতুরিদি"],0],
+  ["মাকাসিদুশ শরিয়াহ বলতে কী?",["শরিয়তের উদ্দেশ্য ও লক্ষ্য","নামাজের নিয়ম","হজের পদ্ধতি","যাকাতের হিসাব"],0],
+  ["তাওহিদের প্রকারভেদ কয়টি?",["২টি","৩টি","৪টি","৫টি"],1],
+  ["উসুলে ফিকহ কোন বিদ্যা?",["শরিয়তের মূলনীতি সংক্রান্ত","চিকিৎসাবিদ্যা","জ্যোতির্বিদ্যা","অর্থনীতি"],0],
+  ["ইলমে হাদিসের দুটি প্রধান দিক কী কী?",["রিওয়ায়াত ও দিরায়াত","ফিকহ ও উসুল","আকিদা ও আখলাক","তাফসির ও তাজবিদ"],0],
+  ["মাকামে মাহমুদ কী?",["প্রশংসিত মর্যাদা","মক্কার পাহাড়","মদিনার মিম্বার","জান্নাতের নহর"],0]
+ ]}
+};
+const QZ_ORDER=["easy","medium","hard","premium"];
+const QZ_NEED={medium:["easy",60],hard:["medium",60],premium:["hard",70]};
+const QZS=()=>{try{return JSON.parse(localStorage.getItem("il_quiz")||"{}")}catch(e){return{}}};
+const QZ_SAVE=o=>{try{localStorage.setItem("il_quiz",JSON.stringify(o))}catch(e){}};
+const QZ_OPEN=k=>{const need=QZ_NEED[k];if(!need)return true;const prev=QZS()[need[0]];return !!prev&&prev.best>=need[1]};
+let QZ=null;
+function qShuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function qStart(lvl){const n=QZ_DATA[lvl].q.length;QZ={lvl,order:qShuffle([...Array(n).keys()]),i:0,score:0,sel:null,done:false}}
+function qLevels(){const S=QZS();return `<h3 class="sec2" style="margin-top:4px">কুইজ স্তর</h3><div class="qlist">${QZ_ORDER.map((k,ix)=>{const d=QZ_DATA[k],open=QZ_OPEN(k),b=S[k];const need=QZ_NEED[k];
+ const sub=open?`${DG(d.q.length)}টি প্রশ্ন · ${d.desc}`:`${QZ_DATA[need[0]].name} স্তরে ${DG(need[1])}% পেলে খুলবে`;
+ const sc=b?`<div class="sc">সর্বোচ্চ<br><b>${DG(b.best)}%</b></div>`:`<div class="sc">${open?'নতুন':'<span style="font-size:18px">🔒</span>'}</div>`;
+ return `<div class="qlv ${open?'':'lock'}" onclick="qEnter('${k}')"><div class="ico2"><svg viewBox="0 0 24 24"><text x="12" y="16" text-anchor="middle" font-size="11" font-weight="800" fill="#2B1D00" stroke="none">${DG(ix+1)}</text></svg></div><div><b>${d.name}</b><small>${sub}</small></div>${sc}</div>`}).join('')}</div>
+ <p style="font-size:12px;color:var(--m);margin-top:12px;line-height:1.7">প্রতিটি স্তরে ১৫টি প্রশ্ন থাকবে। প্রশ্ন ও উত্তর বিশেষজ্ঞ আলিমের দ্বারা যাচাই করা উচিত।</p>`}
+function qEnter(k){if(!QZ_OPEN(k)){toast('এই স্তরটি এখনো বন্ধ আছে');return}location.hash='#quiz/'+k}
+function qHTML(){const d=QZ_DATA[QZ.lvl],len=QZ.order.length;
+ if(QZ.done){const pct=Math.round(QZ.score/len*100);const stars=pct>=90?'★★★':pct>=60?'★★☆':'★☆☆';
+  const i=QZ_ORDER.indexOf(QZ.lvl),nx=QZ_ORDER[i+1];
+  return `<section class="qz"><div class="qcard qres"><div class="stars">${stars}</div><div class="pc">${DG(pct)}%</div><p>${d.name} স্তরে ${DG(len)} টির মধ্যে ${DG(QZ.score)}টি সঠিক।${pct>=60?' চমৎকার!':' আবার চেষ্টা করুন।'}</p>
+  <div style="display:grid;gap:10px;margin-top:16px"><button class="btn btn-gold" onclick="qStart('${QZ.lvl}');go()">আবার খেলুন</button>${nx&&QZ_OPEN(nx)?`<button class="btn btn-green" onclick="qEnter('${nx}')">পরের স্তর: ${QZ_DATA[nx].name}</button>`:''}<button class="btn btn-green" onclick="location.hash='#quiz'">সব স্তর</button></div></div></section>`}
+ const [q,opts,ans]=d.q[QZ.order[QZ.i]];
+ return `<section class="qz"><div class="qhead"><button class="qback" onclick="location.hash='#quiz'" aria-label="ফিরে যান">‹</button><div><b>${d.name} স্তর</b><small>প্রশ্ন ${DG(QZ.i+1)} / ${DG(len)}</small></div><span class="qscore">${DG(QZ.score)} সঠিক</span></div>
+ <div class="qbar"><i style="width:${(QZ.i/len*100)}%"></i></div>
+ <div class="qcard"><div class="qq">${q}</div><div class="qopts">${opts.map((o,k)=>{let c='';if(QZ.sel!==null){if(k===ans)c=' ok';else if(k===QZ.sel)c=' bad'}return `<button class="qo${c}" ${QZ.sel!==null?'disabled':''} onclick="qPick(${k})"><span>${'ক খ গ ঘ'.split(' ')[k]}</span>${o}</button>`}).join('')}</div>
+ ${QZ.sel!==null?`<div class="qfb ${QZ.sel===ans?'good':'nope'}">${QZ.sel===ans?'সঠিক উত্তর!':'ভুল। সঠিক উত্তর: '+opts[ans]}</div><button class="btn btn-gold" onclick="qNext()">${QZ.i+1<len?'পরের প্রশ্ন':'ফলাফল দেখুন'}</button>`:''}</div></section>`}
+window.qPick=k=>{if(!QZ||QZ.sel!==null)return;const [,,ans]=QZ_DATA[QZ.lvl].q[QZ.order[QZ.i]];QZ.sel=k;if(k===ans)QZ.score++;document.getElementById('app').innerHTML=qHTML()};
+window.qNext=()=>{if(!QZ)return;QZ.i++;QZ.sel=null;const len=QZ.order.length;
+ if(QZ.i>=len){QZ.done=true;const pct=Math.round(QZ.score/len*100);const S=QZS();const b=S[QZ.lvl]||{best:0,plays:0};b.best=Math.max(b.best,pct);b.plays=(b.plays||0)+1;S[QZ.lvl]=b;QZ_SAVE(S)}
+ document.getElementById('app').innerHTML=qHTML()};
+window.qStart=qStart;
+V.quiz=a=>{if(!a||!QZ_DATA[a])return qLevels();if(!QZ||QZ.lvl!==a||QZ.done)qStart(a);return qHTML()};
+
+/* ===== app-like behaviour: no pinch or double-tap zoom ===== */
+document.addEventListener('gesturestart',e=>e.preventDefault(),{passive:false});
+document.addEventListener('gesturechange',e=>e.preventDefault(),{passive:false});
+document.addEventListener('gestureend',e=>e.preventDefault(),{passive:false});
+document.addEventListener('touchmove',e=>{if(e.touches.length>1)e.preventDefault()},{passive:false});
+let _lastTap=0;document.addEventListener('touchend',e=>{const n=Date.now();if(n-_lastTap<300&&!(e.target.closest&&e.target.closest('input,textarea,select'))){e.preventDefault()}_lastTap=n},{passive:false});
+document.addEventListener('wheel',e=>{if(e.ctrlKey)e.preventDefault()},{passive:false});
+document.addEventListener('contextmenu',e=>{if(!(e.target.closest&&e.target.closest('input,textarea,p,li,.ayah')))e.preventDefault()});
 
 /* the initial render ran before these overrides; render again with the new views */
 go();
